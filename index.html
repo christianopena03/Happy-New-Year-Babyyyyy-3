@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#64150f">
+<title>Happy New Year, My Love</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+:root{--wine:#68150f;--wine2:#7e2119;--cream:#f2e8cd;--paper:#fffdf3;--sage:#758451;--gold:#d7bd82;--ink:#4d2c25}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:'Cormorant Garamond',serif}
+body{min-height:100svh;background:radial-gradient(ellipse at center,#fff8e8 0,#eee2c3 70%,#dfd0a9 100%);display:grid;place-items:center;padding:22px 14px;color:var(--ink)}
+button{font:inherit;cursor:pointer}
+.wrapper{width:min(1120px,100%);margin:auto}
+.heading{text-align:center;margin:0 0 18px;color:var(--wine)}
+.heading h1{font:clamp(40px,5.5vw,66px)/1 'Great Vibes',cursive;margin:0 0 7px}
+.heading .curl{color:#89916c;letter-spacing:9px;font-size:22px}
+.screen{display:none!important;position:relative;width:100%;aspect-ratio:16/9;min-height:0;overflow:hidden;background:var(--wine);border:8px solid #fffdf1;box-shadow:0 20px 50px #45201638,9px 12px 0 #4d241b1c;isolation:isolate}
+.screen.active{display:flex!important;animation:enter .42s ease-out both}
+@keyframes enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+/* Intro cover */
+.intro{color:#fff5df;background:#65140f}
+.plaid{width:23%;flex:none;position:relative;border-right:5px solid #f7edda;background-color:#e8dfc2;background-image:repeating-linear-gradient(0deg,transparent 0 19px,#9b5b4b 20px 24px,transparent 25px 40px),repeating-linear-gradient(90deg,transparent 0 19px,#9b5b4b 20px 24px,transparent 25px 40px)}
+.plaid:before{content:"🌺";position:absolute;top:5%;left:12%;font-size:clamp(28px,4vw,48px);filter:drop-shadow(1px 2px 1px #543)}
+.plaid:after{content:"✿";position:absolute;bottom:5%;left:13%;font-size:clamp(45px,6vw,70px);color:#f5eee0;text-shadow:2px 3px #7d2d24}
+.intro-content{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;background:radial-gradient(ellipse at 50% 45%,#85271e 0,#64150f 68%,#4b0e0b 100%)}
+.intro-content h2{font:clamp(52px,8vw,98px)/.96 'Great Vibes',cursive;margin:0 0 9px;text-shadow:2px 3px #3b0a08}
+.intro-content .subtitle{font:600 clamp(16px,2.5vw,28px) 'Playfair Display',serif;letter-spacing:.18em;margin:0 0 25px}
+.intro-content .prompt{font:italic clamp(17px,2vw,23px) 'Playfair Display',serif;color:#f3dfb4;background:none;border:0;border-bottom:1px solid #d7bd82;padding:9px 16px;transition:.2s}
+.intro-content .prompt:hover{color:white;transform:translateY(-2px)}
+.decor{position:absolute;pointer-events:none}.decor.top{right:5%;top:4%;font-size:clamp(28px,4vw,45px)}.decor.butterfly{right:5%;bottom:15%;font-size:clamp(19px,3vw,32px);line-height:1.5}.decor.mascot{left:3%;bottom:-3px;font-size:clamp(52px,8vw,92px);filter:drop-shadow(3px 4px 2px #28080766)}
+/* gift chooser */
+.gift-screen{color:#fff4df;align-items:center;justify-content:center;text-align:center;padding:30px;background:radial-gradient(ellipse at center,#81251d 0,#64150f 70%,#4a0e0a 100%)}
+.gift-screen .flower{position:absolute;right:2%;top:-18px;font-size:clamp(48px,7vw,82px);color:#c48a75;filter:drop-shadow(2px 4px 2px #2c0c0c)}
+.gift-inner{width:100%;position:relative;z-index:5}.gift-inner h2{font:clamp(35px,5vw,59px) 'Great Vibes',cursive;margin:0 0 22px}
+.gift-row{display:flex;justify-content:center;gap:clamp(10px,2vw,18px);margin-bottom:21px}
+.gift-choice{width:clamp(76px,11vw,120px);aspect-ratio:1;border:2px solid var(--gold);border-radius:12px;color:#f8e8c9;background:linear-gradient(145deg,#782018,#4b100c);font-size:clamp(30px,4vw,47px);box-shadow:inset 0 0 0 4px #fff1,0 8px 15px #25080666;transition:.22s}
+.gift-choice:hover{transform:translateY(-6px) rotate(-3deg);background:#8a2c23}
+.gift-inner .instruction{font:italic clamp(16px,2.2vw,24px) 'Playfair Display',serif;margin:0}
+.wave{color:#d8c38f;font-size:23px;letter-spacing:5px;margin-top:3px}
+.gift-mascot{position:absolute;left:2%;bottom:-4%;font-size:clamp(52px,8vw,90px)}
+.butterflies{position:absolute;right:4%;bottom:12%;font-size:clamp(18px,3vw,31px);line-height:1.5}
+/* shared navigation: deliberately placed above all artwork */
+.back{position:absolute!important;z-index:30!important;right:18px;bottom:15px;border:1px solid #d6c18d;border-radius:22px;background:#fff9e9;color:#5c2019;padding:6px 20px;font:italic 15px 'Cormorant Garamond',serif;box-shadow:0 3px 10px #21080655;display:inline-flex;align-items:center;gap:6px}
+.back:hover{background:#e5d19d;transform:translateY(-1px)}
+/* letter and memories pages */
+.split{display:grid;grid-template-columns:35% 65%;width:100%;height:100%;background:var(--paper)}
+.green-side{background:linear-gradient(145deg,#84915f,#647748);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;color:#fff9e8;overflow:hidden}
+.green-side:before{content:"✿";position:absolute;top:8px;right:13px;color:#f0b8a7;font-size:clamp(35px,5vw,60px)}
+.green-side:after{content:"✿  ❀  ✿";position:absolute;bottom:10px;left:10px;color:#e7b1a5;font-size:clamp(23px,3vw,40px)}
+.photo-frame{width:min(72%,220px);aspect-ratio:4/5;background:#fffdf5;padding:9px;box-shadow:0 7px 18px #1b251944;transform:rotate(-2deg);display:grid;place-items:center;z-index:1}
+.photo-frame img{width:100%;height:100%;object-fit:contain}
+.photo-placeholder{font:italic 18px 'Cormorant Garamond';color:#847960;text-align:center;padding:10px}
+.photo-caption{font:clamp(22px,3vw,31px) 'Great Vibes',cursive;margin-top:17px;z-index:1}
+.paper{background:var(--paper);position:relative;padding:clamp(23px,4vw,49px);display:flex;flex-direction:column;justify-content:center;overflow:auto}
+.paper:before{content:"✿";position:absolute;right:3%;top:2%;font-size:clamp(24px,4vw,43px);color:#d6a49c}
+.paper h2{font:clamp(34px,4.7vw,53px) 'Great Vibes',cursive;color:#59221b;margin:0 0 12px}
+.paper p{font:clamp(13px,1.55vw,18px)/1.42 'Playfair Display',serif;font-style:italic;color:#51372f;margin:0 0 10px}
+.signature{font:clamp(24px,3vw,33px) 'Great Vibes',cursive;color:var(--sage);margin-top:3px}
+.memory-side{background-color:#741612;background-image:radial-gradient(#f5dfb9 1px,transparent 1.7px);background-size:12px 12px;display:flex;align-items:center;justify-content:center;padding:18px}
+.memory-stack{width:min(90%,245px);display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.memory-photo{aspect-ratio:1/1.1;background:#fff8e9;padding:5px;box-shadow:0 5px 12px #24090966;transform:rotate(var(--r));min-width:0}
+.memory-photo:nth-child(odd){--r:-3deg}.memory-photo:nth-child(even){--r:3deg}
+.memory-photo img{width:100%;height:100%;object-fit:contain}.memory-photo span{height:100%;display:grid;place-items:center;text-align:center;color:#84745e;font:italic 14px 'Cormorant Garamond'}
+.memory-paper h2{color:#657747}.memory-collage{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:11px}
+.memory-collage .memory-photo{aspect-ratio:1/1.08;padding:4px}
+.memory-collage .memory-photo img{width:100%;height:100%;object-fit:cover;display:block}
+/* song */
+.song-layout{width:100%;height:100%;display:grid;grid-template-columns:68% 32%;align-items:center;gap:12px;padding:clamp(22px,4vw,45px);background:var(--paper)}
+.song-main{text-align:center}.song-main h2{font:clamp(37px,5vw,56px) 'Great Vibes',cursive;color:#68794b;margin:0 0 18px}
+.spotify-card{max-width:540px;margin:auto;background:#08717a;color:white;border-radius:10px;padding:12px;display:flex;align-items:center;gap:12px;text-align:left;box-shadow:0 7px 15px #133f4033}
+.album-art{width:clamp(50px,7vw,70px);aspect-ratio:1;flex:none;background:linear-gradient(135deg,#b7b99e,#d7c7aa 48%,#176c75 49%);display:grid;place-items:center;font-size:27px}
+.track-info{min-width:0}.track-info strong{display:block;font:600 14px 'Playfair Display',serif}.track-info small{display:block;font:12px 'Playfair Display',serif;opacity:.85;margin-top:5px}
+.play{margin-left:auto;flex:none;width:31px;height:31px;border:0;border-radius:50%;background:#fff;color:#08717a}
+.song-quote{font:italic clamp(16px,2.2vw,23px) 'Playfair Display',serif;color:#72804e;margin:20px 0 0}
+.photo-strip{background:#681c18;padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px;transform:rotate(5deg);box-shadow:0 9px 18px #2b171744}
+.photo-strip div{aspect-ratio:3/4;background:#eee5d4;color:#7e6d5e;display:grid;place-items:center;text-align:center;font-size:12px;padding:4px}
+.photo-strip img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* realistic floral and character stickers */
+.flower-sticker{position:absolute;pointer-events:none;object-fit:contain;z-index:1;filter:drop-shadow(0 8px 10px #25090855)}
+.flower-top{width:20%;height:43%;right:1.5%;top:1%;object-position:center;transform:rotate(4deg)}
+.flower-bottom{width:20%;height:39%;left:0.5%;bottom:0;object-position:center;transform:rotate(-7deg)}
+.character{position:absolute;z-index:2;object-fit:contain;pointer-events:none;filter:drop-shadow(0 8px 10px #21090866)}
+.cinnamoroll{width:27%;height:43%;left:1.5%;bottom:0;object-position:center bottom}
+.gift-flower{width:20%;height:40%;right:1%;top:0;object-position:center;transform:rotate(5deg)}
+.gift-cinna{width:27%;height:42%;left:1%;bottom:0;object-position:center bottom}
+.gift-kuromi{width:24%;height:40%;right:1%;bottom:0;object-position:center bottom}
+
+@media(max-width:700px){
+ body{padding:12px 9px;align-items:center}.heading{margin-bottom:12px}.heading h1{font-size:43px}
+ .screen{aspect-ratio:auto;height:min(76svh,650px);min-height:500px;border-width:5px}
+ .intro{height:min(76svh,570px)}.plaid{width:18%}.intro-content{padding:16px 10px}.intro-content h2{font-size:clamp(43px,11vw,68px)}.intro-content .subtitle{font-size:14px;letter-spacing:.1em}.decor.mascot{left:0;font-size:53px}.decor.butterfly{right:2%;bottom:12%}
+ .gift-screen{height:min(76svh,570px);padding:20px 8px}.gift-inner h2{font-size:42px}.gift-choice{width:clamp(69px,20vw,94px)}.gift-cinna{width:29%;height:34%;left:-1%;bottom:0}.gift-kuromi{width:26%;height:34%;right:-1%;bottom:0}.flower-top{width:25%;height:30%;right:0}.flower-bottom{width:24%;height:29%;left:0}.cinnamoroll{width:30%;height:34%;left:-1%}.gift-flower{width:25%;height:30%;right:0}
+ .split{grid-template-columns:1fr;grid-template-rows:31% 69%}.green-side{padding:8px}.photo-frame{height:74%;width:auto;aspect-ratio:4/5}.photo-caption{font-size:20px;margin-top:5px}.green-side:after{font-size:19px;bottom:3px}.green-side:before{font-size:27px}
+ .paper{padding:15px 17px;justify-content:center}.paper h2{font-size:34px;margin-bottom:7px}.paper p{font-size:clamp(12px,3.25vw,15px);line-height:1.32;margin-bottom:7px}.signature{font-size:25px}
+ .memory-side{padding:7px}.memory-stack{width:min(65%,210px);gap:6px}.memory-paper{padding:14px}.memory-paper h2{font-size:33px}.memory-paper p{font-size:12.5px}.memory-collage{gap:5px;margin-top:5px}
+ .song-layout{grid-template-columns:1fr 27%;padding:18px 11px;gap:8px}.song-main h2{font-size:37px}.spotify-card{padding:7px;gap:6px}.album-art{width:39px;font-size:18px}.track-info strong{font-size:10px}.track-info small{font-size:9px}.play{width:23px;height:23px;font-size:10px}.song-quote{font-size:14px;margin-top:12px}.photo-strip{padding:5px;gap:4px}
+ .back{right:8px;bottom:8px;padding:5px 14px;font-size:13px}
+}
+@media(max-width:390px){.screen{height:78svh;min-height:490px}.paper{padding:12px}.paper h2{font-size:31px}.paper p{font-size:11.5px}.memory-stack{width:70%}.memory-paper p{font-size:11.5px}}
+@media(orientation:landscape) and (max-height:560px){body{padding:7px}.heading{margin:0 0 6px}.heading h1{font-size:35px}.screen{height:calc(100svh - 65px);aspect-ratio:auto;max-height:540px}.paper p{font-size:13px}}
+
+/* --- Deep ruby redesign: one full-screen red experience --- */
+:root{--wine:#68130f;--wine2:#8d241e;--cream:#fff0dc;--paper:#7b211b;--sage:#f0c4a8;--gold:#e8c987;--ink:#fff0dc}
+html,body{width:100%;height:100%;min-height:100%;background:#4b0b0b!important;color:var(--cream)}
+body{display:block;padding:0!important;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#8b241c 0,#64140f 48%,#390708 100%)!important}
+.wrapper{width:100%;height:100svh;max-width:none;margin:0;display:grid;place-items:stretch}
+.screen{width:100%;height:100svh;min-height:0!important;aspect-ratio:auto!important;border:0!important;border-radius:0!important;box-shadow:none!important;background-color:#64140f;overflow:hidden}
+.intro{background:radial-gradient(ellipse at 52% 45%,#8b2a22 0,#68150f 57%,#3e0808 100%)}
+.intro:before,.gift-screen:before{content:"";position:absolute;inset:18px;border:1px solid #d7b87988;pointer-events:none;z-index:4}
+.intro:after,.gift-screen:after{content:"✧     ❧     ✧";position:absolute;top:25px;left:50%;transform:translateX(-50%);color:#e8c987;font-size:clamp(13px,2vw,22px);letter-spacing:.5em;white-space:nowrap;z-index:5;opacity:.85}
+.plaid{display:none!important}
+.intro-content{background:radial-gradient(ellipse at 50% 45%,#8d2b22 0,#68150f 62%,#410909 100%);padding:clamp(28px,5vw,70px);overflow:hidden}
+.intro-content:before{content:"";position:absolute;inset:4.5%;border:1px solid #e7c88b66;border-radius:3px;pointer-events:none}
+.intro-content h2{font-size:clamp(60px,9vw,120px);color:#fff1dd;text-shadow:0 3px 0 #4c0c0a,0 12px 28px #25060688;position:relative;z-index:6}
+.intro-content .subtitle{font-size:clamp(18px,2.7vw,31px);letter-spacing:.28em;color:#f0d9ad;text-shadow:0 2px 6px #250606}
+.eyebrow{font:600 clamp(10px,1.2vw,14px) 'Playfair Display',serif;letter-spacing:.32em;color:#e8c987;margin-bottom:18px;z-index:6}
+.intro-content .prompt{margin-top:9px;border:1px solid #e8c987;border-radius:30px;padding:13px 28px;background:linear-gradient(135deg,#f2d8a4,#c69a55);color:#55100d;box-shadow:0 7px 22px #26070766;font-style:normal;font-size:clamp(15px,1.8vw,20px);z-index:7}
+.intro-content .prompt:hover{background:#fff0d4;color:#55100d;transform:translateY(-3px)}
+.flower-sticker{filter:drop-shadow(0 14px 16px #21070799);z-index:3}
+.flower-top{width:clamp(170px,24vw,330px);height:58%;right:2.5%;top:3%;object-fit:contain;transform:rotate(7deg)}
+.flower-bottom{width:clamp(150px,20vw,270px);height:43%;left:2%;bottom:-2%;object-fit:contain;transform:rotate(-9deg)}
+.character{filter:drop-shadow(0 13px 18px #1e0505aa)}
+.cinnamoroll{width:clamp(180px,24vw,330px);height:52%;left:2.5%;bottom:-2%;object-fit:contain}
+.intro-kuromi{width:clamp(160px,21vw,285px);height:46%;right:3%;bottom:-2%;object-fit:contain}
+.decor.butterfly{right:7%;bottom:43%;color:#f5d99c;font-size:clamp(25px,3vw,42px);text-shadow:0 3px 10px #250707}
+.sparkle{position:absolute;color:#f4d99d;z-index:2;text-shadow:0 0 15px #fff0c7;font-size:clamp(25px,4vw,48px);animation:twinkle 3s ease-in-out infinite alternate;pointer-events:none}.sparkle-one{left:20%;top:18%}.sparkle-two{right:22%;bottom:18%;animation-delay:1.2s}@keyframes twinkle{from{opacity:.35;transform:scale(.8) rotate(0)}to{opacity:1;transform:scale(1.15) rotate(20deg)}}
+.gift-screen{background:radial-gradient(ellipse at 50% 45%,#8d2b22 0,#68150f 62%,#410909 100%);color:#fff0dc}
+.gift-inner h2{font-size:clamp(44px,6vw,72px);color:#fff0dc;text-shadow:0 5px 18px #25060688}
+.gift-inner .instruction{color:#f2d9ad}.wave{color:#e8c987}
+.gift-choice{border:1px solid #f0d69b;border-radius:22px;background:linear-gradient(145deg,#9b3328,#4d0d0b);box-shadow:inset 0 0 0 5px #fff1,0 13px 24px #25060688;width:clamp(88px,12vw,132px);font-size:clamp(34px,4vw,50px)}
+.gift-choice:hover{background:linear-gradient(145deg,#b44a3b,#64140f);transform:translateY(-8px) scale(1.04)}
+.gift-flower{width:clamp(160px,22vw,300px);height:50%;right:1%;top:1%;object-fit:contain;transform:rotate(5deg)}
+.gift-cinna{width:clamp(165px,23vw,310px);height:46%;left:1%;bottom:-2%}.gift-kuromi{width:clamp(155px,21vw,285px);height:44%;right:1%;bottom:-2%}
+/* All inner pages stay in the ruby palette too; no white template panels. */
+.split{background:#68150f;grid-template-columns:34% 66%}
+.green-side{background:radial-gradient(ellipse at 50% 35%,#a23a30,#5c100e);color:#fff0dc}
+.photo-frame{background:#f8e5d0;border:5px solid #d7b879;box-shadow:0 12px 28px #27060699}
+.paper{background:linear-gradient(145deg,#7d211b,#57100e);color:#fff0dc;padding:clamp(25px,4vw,55px);border-left:1px solid #d7b87955}
+.paper:before{color:#e5bb8b}.paper h2{color:#ffe7c8}.paper p{color:#ffebd5}.signature{color:#f0ca87}
+.memory-side{background-color:#4f0c0b;background-image:radial-gradient(#e7c98a88 1px,transparent 1.7px);background-size:15px 15px}
+.memory-photo{background:#f8e5d0;border:1px solid #d7b879;box-shadow:0 8px 18px #21060688}
+.memory-paper h2{color:#ffe7c8}
+.song-layout{background:radial-gradient(ellipse at 50% 40%,#81241d,#4c0c0b);color:#fff0dc}
+.song-main h2{color:#ffe7c8}.song-quote{color:#f0d4a1}
+.spotify-card{background:linear-gradient(120deg,#8d2921,#4b0c0b);border:1px solid #d9b979;box-shadow:0 12px 25px #1f0505aa}
+.play{background:#f2d7a1;color:#5a110e}
+.photo-strip{background:#a04b40;border:1px solid #e4c58b;box-shadow:0 12px 25px #1f0505aa}
+.back{background:linear-gradient(135deg,#f5dfb5,#d5b16c);border:1px solid #fff0d2;color:#55100d;box-shadow:0 5px 15px #21060688;font-weight:600}
+.back:hover{background:#fff1d8}
+@media(max-width:700px){
+ .screen{height:100svh!important;min-height:0!important;border:0!important}
+ .intro-content{padding:20px 12px}.intro-content h2{font-size:clamp(47px,11vw,76px);margin-bottom:12px}.intro-content .subtitle{font-size:clamp(13px,3vw,18px);letter-spacing:.18em;margin-bottom:22px}.eyebrow{margin-bottom:14px;font-size:10px}
+ .flower-top{width:40vw;height:31%;right:-2%;top:3%}.flower-bottom{width:36vw;height:27%;left:-2%;bottom:0}
+ .cinnamoroll{width:39vw;height:31%;left:-3%;bottom:0}.intro-kuromi{width:35vw;height:29%;right:-2%;bottom:0}
+ .decor.butterfly{right:7%;bottom:34%;font-size:25px}.sparkle-one{left:13%;top:24%}.sparkle-two{right:18%;bottom:25%}
+ .gift-inner{margin-top:-20px}.gift-inner h2{font-size:clamp(37px,9vw,50px)}.gift-row{gap:10px}.gift-choice{width:clamp(72px,21vw,100px)}
+ .gift-flower{width:38vw;height:27%;right:-2%;top:2%}.gift-cinna{width:37vw;height:26%;left:-3%;bottom:0}.gift-kuromi{width:34vw;height:25%;right:-3%;bottom:0}
+ .split{grid-template-columns:1fr;grid-template-rows:31% 69%}.paper{border-left:0;border-top:1px solid #d7b87955;padding:15px 17px}.paper h2{font-size:34px}.paper p{font-size:clamp(12px,3.25vw,15px)}
+ .song-layout{grid-template-columns:1fr 27%;padding:18px 11px;gap:8px}
+}
+
+
+/* The eight memory photos fill each frame edge-to-edge. */
+.memory-stack .memory-photo img,.memory-collage .memory-photo img{object-fit:cover;display:block}
+
+/* Small dedicated love-message screen; the existing gift and song screens stay unchanged. */
+.love-screen{
+ display:none!important;align-items:center;justify-content:center;text-align:center;
+ padding:clamp(24px,6vw,72px);
+ background:radial-gradient(ellipse at 50% 42%,#8b2b24 0,#64140f 58%,#390708 100%);
+ color:#fff0dc;
+}
+.love-screen.active{display:flex!important}
+.love-card{
+ position:relative;z-index:2;width:min(820px,100%);min-height:54%;
+ display:flex;align-items:center;justify-content:center;padding:clamp(30px,7vw,88px);
+ border:1px solid #e8c987;border-radius:5px;
+ box-shadow:inset 0 0 0 8px #e8c98712,0 22px 65px #21060666;
+ background:linear-gradient(145deg,#7d211b99,#4b0c0b99);
+}
+.love-card:before,.love-card:after{
+ content:"✧";position:absolute;color:#e8c987;font-size:clamp(25px,4vw,42px);
+}
+.love-card:before{top:20px;left:25px}.love-card:after{right:25px;bottom:20px}
+.love-message{
+ margin:0;color:#fff0dc;font:clamp(38px,7.2vw,82px)/1.2 'Great Vibes',cursive;
+ text-shadow:0 4px 18px #25060699;
+}
+.love-heart{display:block;color:#e8c987;font:clamp(20px,3vw,30px) 'Cormorant Garamond',serif;margin-bottom:22px;letter-spacing:.35em}
+.love-screen .back{z-index:10}
+@media(max-width:700px){
+ .love-screen{padding:22px}
+ .love-card{min-height:48%;padding:35px 22px}
+ .love-message{font-size:clamp(39px,10vw,58px)}
+}
+
+</style>
+</head>
+<body>
+   <audio id="cupcakeSong" preload="auto">
+    <source src="Pag-ibig - Sponge Cola (Lyrics).mp4" type="video/mp4">
+</audio> 
+<main class="wrapper">
+
+
+<section class="screen intro active" id="intro">
+ <div class="plaid"></div>
+ <div class="intro-content">
+  <div class="eyebrow">✦ A LITTLE GIFT FOR YOU ✦</div><h2>Happy New Year,</h2><p class="subtitle">MY BABYYY! ♡</p>
+  <button class="prompt" onclick="navigate('gifts')">Click here to open <span>↝</span></button>
+  <img class="character cinnamoroll" src="cinnamoroll-solo.webp" alt="Cinnamoroll plush sticker"><img class="character intro-kuromi" src="kuromi-solo.png" alt="Kuromi plush sticker"><div class="decor butterfly">✧ ♡ ✧<br>🦋</div><div class="sparkle sparkle-one">✦</div><div class="sparkle sparkle-two">✧</div>
+ </div>
+</section>
+
+<section class="screen gift-screen" id="gifts">
+ <img class="flower-sticker gift-flower" src="flower-bouquet.png" alt="Blush roses">
+ <div class="gift-inner">
+  <h2>Happy New Year, babyyy!</h2>
+  <div class="gift-row">
+   <button class="gift-choice" onclick="navigate('letter')" aria-label="Open your letter">🍰</button>
+   <button class="gift-choice" onclick="navigate('memories')" aria-label="Open our memories">🎂</button>
+   <button class="gift-choice" onclick="navigate('song')" aria-label="Open your song">🧁</button>
+  </div>
+  <p class="instruction">Click one to open, my babyy ♡</p><div class="wave">〰〰〰</div>
+ </div>
+ <img class="character gift-cinna" src="cinnamoroll-solo.webp" alt="Cinnamoroll"><img class="character gift-kuromi" src="kuromi-solo.png" alt="Kuromi"><div class="butterflies">🦋<br>✧ 🦋</div>
+ <button class="back" onclick="navigate('intro')">← Back</button>
+</section>
+
+<section class="screen" id="letter">
+ <div class="split">
+  <aside class="green-side">
+   <div class="photo-frame"><img src="baby.jpg" alt="Cinnamoroll"></div>
+   <div class="photo-caption">My Babyy, My Person</div>
+  </aside>
+  <article class="paper">
+   <h2>Happy New Year, My Babyyy</h2>
+   <p>HAPPYYY NEWWW YEARRRR BABYYY, I'M SOOO HAPPYYY to the point na i'm so thankful na nakilala kita, it's been 143 days simula nung nakilala kita sakto pa sa "i love you" at sakto din sa bagong taon, hindi ko inaakala maiinlove ako ng sobra sayo kahit na sa online palang us nag uusap pero i'm genuinely, deeply inlove with you. hindi ko alam why pero every time na inaaya mo me mag play, ikaw unang nag ca call, ikaw unang nag i iloveyou, ikaw unang humihingi ng kiss yung puso ko parang may kiliti na parang excited whenever you do that things hindi dahil hindi ko naranasan yon pero dahil nararamdaman ko na mahal mo me and u care about me i'm soo happy with you babyy hindi man kita kabisado pa pero i will learn and understand you more pa happyy new yearr my lovely nallares.</p>
+  </article>
+ </div>
+ <button class="back" onclick="navigate('gifts')">← Back to gifts</button>
+</section>
+
+<section class="screen" id="memories">
+ <div class="split">
+  <aside class="memory-side"><div class="memory-stack">
+   <div class="memory-photo"><img src="one.jpg" alt="Photo 1"></div><div class="memory-photo"><img src="two.jpg" alt="Photo 2"></div>
+   <div class="memory-photo"><img src="three.jpg" alt="Photo 3"></div><div class="memory-photo"><img src="four.jpg" alt="Photo 4"></div>
+  </div></aside>
+  <article class="paper memory-paper">
+   <h2>My heart is full of you</h2>
+   <div class="memory-collage">
+    <div class="memory-photo"><img src="ava.jpg" alt="Avatar"></div><div class="memory-photo"><img src="ee0e6a47-fc67-42c8-9543-7e5e899611ce.jpg" alt="roblox"></div>
+    <div class="memory-photo"><img src="avat.jpg" alt="affinity"></div><div class="memory-photo"><img src="affinity.jpg" alt="Roblox2"></div>
+   </div>
+  </article>
+ </div>
+ <button class="back" onclick="navigate('gifts')">← Back to gifts</button>
+</section>
+
+<section class="screen" id="song">
+ <div class="song-layout">
+  <div class="song-main">
+   <h2>A song for you</h2>
+   <div class="spotify-card">
+    <div class="album-art">♫</div>
+    <div class="track-info"><strong>PAG-IBIG</strong><small>Sponge Cola · A song for you</small></div>
+    <button class="play" onclick="navigate('love')" aria-label="Open love message">▶</button>
+   </div>
+   <p class="song-quote">Just a little reminder of how<br> nice it is to have you around.</p>
+  </div>
+  <div class="photo-strip"><div><img src="five.jpg" alt="Photo 5"></div><div><img src="six.jpg" alt="Photo 6"></div><div><img src="seven.jpg" alt="Photo 7"></div><div><img src="eight.jpg" alt="Photo 8"></div></div>
+ </div>
+ <button class="back" onclick="navigate('gifts')">← Back to gifts</button>
+</section>
+
+<section class="screen love-screen" id="love">
+ <div class="love-card">
+  <div>
+   <span class="love-heart">♡ ✧ ♡</span>
+   <h2 class="love-message">i love you so much lovely nallares</h2>
+  </div>
+ </div>
+ <button class="back" onclick="navigate('song')">← Back</button>
+</section>
+</main>
+<script>
+const pages=['intro','gifts','letter','memories','song','love'];
+function navigate(id){
+
+const cupcakeSong = document.getElementById('cupcakeSong');
+
+if (id === 'song' && cupcakeSong && cupcakeSong.paused && !cupcakeSong.ended) {
+    cupcakeSong.play().catch(error => {
+        console.log("Playback blocked:", error);
+    });
+}
+ if(!pages.includes(id)) return;
+ for(const page of pages){
+  const element=document.getElementById(page);
+  const selected=page===id;
+  element.classList.toggle('active',selected);
+  element.setAttribute('aria-hidden',String(!selected));
+ }
+ // Keep the viewport at the same position; there is only one active screen.
+ document.body.scrollTop=0;
+ document.documentElement.scrollTop=0;
+}
+navigate('intro');
+</script>
+</body>
+</html>
